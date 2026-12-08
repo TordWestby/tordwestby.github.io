@@ -27,3 +27,6 @@ dist-ssr
 .env
 .env.*
 !.env.example
+# Seed-filer med passord-hash skal aldri i repoet
+supabase/seed*.sql
+*.seed.sql

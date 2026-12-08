@@ -1,0 +1,30 @@
+:root {
+  --bakgrunn: #0f1115;
+  --flate: #181b22;
+  --kant: #2a2f3a;
+  --tekst: #e8eaef;
+  --dempet: #9aa1ae;
+  --aksent: #6ea8ff;
+  --feil: #ff7b7b;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.6;
+  color: var(--tekst);
+  background: var(--bakgrunn);
+  -webkit-font-smoothing: antialiased;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+button,
+input {
+  font: inherit;
+}
