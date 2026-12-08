@@ -1,4 +1,5 @@
 import LoginSkjema from '../components/login/LoginSkjema.jsx'
+import { RUTER, lenke } from '../services/ruter.js'
 import '../css/Login.css'
 
 function Login({ onInnlogget }) {
@@ -9,6 +10,9 @@ function Login({ onInnlogget }) {
         <h1>Logg inn</h1>
         <p className="login-undertekst">Denne siden er privat.</p>
         <LoginSkjema onInnlogget={onInnlogget} />
+        <p className="login-bytt">
+          Har du fått en invitasjonskode? <a href={lenke(RUTER.registrer)}>Registrer deg</a>
+        </p>
       </div>
     </main>
   )

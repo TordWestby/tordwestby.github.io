@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 import { hentInnhold } from '../services/api.js'
-import Toppmeny from '../components/hovedside/Toppmeny.jsx'
 import Intro from '../components/hovedside/Intro.jsx'
 import '../css/Hovedside.css'
 
@@ -29,14 +28,11 @@ function Hovedside({ token, onUtlogget }) {
   }, [token, onUtlogget])
 
   return (
-    <div className="hovedside">
-      <Toppmeny onUtlogget={onUtlogget} />
-      <main className="hovedside-innhold">
-        {status === 'laster' && <p className="hovedside-status">Laster …</p>}
-        {status === 'feil' && <p className="hovedside-status">Klarte ikke å hente innholdet.</p>}
-        {status === 'klar' && <Intro innhold={innhold} />}
-      </main>
-    </div>
+    <main className="hovedside-innhold">
+      {status === 'laster' && <p className="hovedside-status">Laster …</p>}
+      {status === 'feil' && <p className="hovedside-status">Klarte ikke å hente innholdet.</p>}
+      {status === 'klar' && <Intro innhold={innhold} />}
+    </main>
   )
 }
 

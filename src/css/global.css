@@ -6,6 +6,7 @@
   --dempet: #9aa1ae;
   --aksent: #6ea8ff;
   --feil: #ff7b7b;
+  --ok: #6fdc9b;
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   line-height: 1.6;
   color: var(--tekst);
@@ -25,6 +26,30 @@ body {
 }
 
 button,
-input {
+input,
+textarea {
   font: inherit;
+}
+
+a {
+  color: var(--aksent);
+}
+
+/* Sticky footer: siden er minst like høy som skjermen,
+   og innholdet i midten fyller tomrommet så footeren havner nederst. */
+.sideoppsett {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.sideoppsett-innhold {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.sideoppsett-innhold > * {
+  flex: 1;
 }

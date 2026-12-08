@@ -1,25 +1,5 @@
-.toppmeny {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 1rem 1.5rem;
-  border-bottom: 1px solid var(--kant);
-}
-
-.toppmeny-knapp {
-  padding: 0.4rem 0.9rem;
-  border: 1px solid var(--kant);
-  border-radius: 8px;
-  background: transparent;
-  color: var(--tekst);
-  cursor: pointer;
-}
-
-.toppmeny-knapp:hover {
-  border-color: var(--aksent);
-}
-
 .hovedside-innhold {
+  width: 100%;
   max-width: 720px;
   margin: 0 auto;
   padding: 4rem 1.5rem;

@@ -1,0 +1,189 @@
+.profil-side {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.profil-status {
+  color: var(--dempet);
+}
+
+/* ---------- Toppen med avatar og navn ---------- */
+
+.profil-topp {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.profil-avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--aksent), #a98bff);
+  color: #0b1020;
+  font-size: 1.9rem;
+  font-weight: 700;
+}
+
+.profil-topp h1 {
+  margin: 0;
+  font-size: clamp(1.6rem, 4vw, 2.1rem);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.profil-meta {
+  margin: 0.2rem 0 0;
+  color: var(--dempet);
+  font-size: 0.95rem;
+}
+
+.profil-bio {
+  margin: 0.75rem 0 0;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Kortene med skjemaer ---------- */
+
+.profil-kort {
+  background: var(--flate);
+  border: 1px solid var(--kant);
+  border-radius: 12px;
+  padding: 1.75rem;
+}
+
+.profil-kort h2 {
+  margin: 0 0 1.25rem;
+  font-size: 1.15rem;
+}
+
+.profil-skjema {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.profil-skjema label {
+  font-size: 0.875rem;
+  color: var(--dempet);
+}
+
+.profil-skjema input,
+.profil-skjema textarea {
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  margin-bottom: 0.75rem;
+  border: 1px solid var(--kant);
+  border-radius: 8px;
+  background: var(--bakgrunn);
+  color: var(--tekst);
+}
+
+.profil-skjema textarea {
+  resize: vertical;
+  min-height: 7rem;
+  margin-bottom: 0;
+}
+
+.profil-skjema input:focus,
+.profil-skjema textarea:focus {
+  outline: 2px solid var(--aksent);
+  outline-offset: 1px;
+}
+
+.profil-skjema input:disabled {
+  color: var(--dempet);
+  cursor: not-allowed;
+}
+
+.profil-rad {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 1rem;
+}
+
+.profil-rad > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.profil-hint {
+  margin: -0.5rem 0 0.75rem;
+  font-size: 0.8rem;
+  color: var(--dempet);
+}
+
+.profil-teller {
+  margin: 0.3rem 0 0.75rem;
+  text-align: right;
+}
+
+.profil-handlinger {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-top: 0.25rem;
+}
+
+.profil-handlinger button {
+  padding: 0.65rem 1.2rem;
+  border: 0;
+  border-radius: 8px;
+  background: var(--aksent);
+  color: #0b1020;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.profil-handlinger button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.profil-melding {
+  margin: 0 auto 0 0;
+  font-size: 0.9rem;
+}
+
+.profil-melding.ok {
+  color: var(--ok);
+}
+
+.profil-melding.feil {
+  color: var(--feil);
+}
+
+@media (max-width: 560px) {
+  .profil-rad {
+    grid-template-columns: 1fr;
+  }
+
+  .profil-topp {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .profil-handlinger {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .profil-melding {
+    margin: 0;
+    text-align: center;
+  }
+}

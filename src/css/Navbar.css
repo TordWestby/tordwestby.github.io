@@ -1,0 +1,151 @@
+/* Navbaren ligger fast øverst mens man scroller */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(15, 17, 21, 0.85);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--kant);
+}
+
+.navbar-innhold {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0.85rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.navbar-logo {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-size: 1.1rem;
+  color: var(--tekst);
+  text-decoration: none;
+}
+
+.navbar-logo span {
+  color: var(--aksent);
+}
+
+.navbar-lenker {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.navbar-lenker a,
+.navbar-loggut {
+  display: block;
+  padding: 0.4rem 0.8rem;
+  border-radius: 8px;
+  color: var(--dempet);
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: color 0.15s, background-color 0.15s;
+}
+
+.navbar-lenker a:hover {
+  color: var(--tekst);
+  background: var(--flate);
+}
+
+.navbar-lenker a[aria-current='page'] {
+  color: var(--tekst);
+  background: var(--flate);
+  box-shadow: inset 0 -2px 0 var(--aksent);
+}
+
+.navbar-loggut {
+  margin-left: 0.5rem;
+  border: 1px solid var(--kant);
+  background: transparent;
+  color: var(--tekst);
+  cursor: pointer;
+}
+
+.navbar-loggut:hover {
+  border-color: var(--aksent);
+}
+
+.navbar a:focus-visible,
+.navbar button:focus-visible {
+  outline: 2px solid var(--aksent);
+  outline-offset: 2px;
+}
+
+/* Hamburgermeny – vises bare på små skjermer */
+.navbar-meny-knapp {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  padding: 0 9px;
+  border: 1px solid var(--kant);
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.navbar-meny-knapp span {
+  display: block;
+  height: 2px;
+  background: var(--tekst);
+  border-radius: 2px;
+  transition: transform 0.2s, opacity 0.2s;
+}
+
+.navbar-meny-knapp[aria-expanded='true'] span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.navbar-meny-knapp[aria-expanded='true'] span:nth-child(2) {
+  opacity: 0;
+}
+
+.navbar-meny-knapp[aria-expanded='true'] span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+@media (max-width: 640px) {
+  .navbar-meny-knapp {
+    display: flex;
+  }
+
+  .navbar-lenker {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.25rem;
+    padding: 0.75rem 1.5rem 1rem;
+    background: var(--bakgrunn);
+    border-bottom: 1px solid var(--kant);
+  }
+
+  .navbar-lenker.apen {
+    display: flex;
+  }
+
+  .navbar-lenker a,
+  .navbar-loggut {
+    padding: 0.7rem 0.8rem;
+  }
+
+  .navbar-loggut {
+    margin: 0.5rem 0 0;
+    width: 100%;
+    text-align: left;
+  }
+}
